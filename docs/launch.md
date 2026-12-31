@@ -25,6 +25,26 @@ make start
 
     ![alt text](img/makestart.png)
 
+??? warning "Devcontainer Make Cache Issue"
+    If `make start` fails right away with an error like the one below, the local framework cache is incomplete or out of date.
+
+    ```text
+    ubuntu@onboarding:~/remote-environment/.devcontainer$ sudo make start
+    bash: line 1: cached_makefile.sh: No such file or directory
+    bash: line 1: start: command not found
+    make: *** [Makefile:50: start] Error 127
+    ```
+
+    Clear the cache and start again:
+
+    ```bash
+    cd ~/remote-environment/.devcontainer
+    make clean-cache
+    make start
+    ```
+
+    **Why this happens:** `make start` relies on a cached copy of the Dynatrace framework (in `.devcontainer/.cache`) that includes the `cached_makefile.sh` helper script. If that cache was only partly created, for example after an interrupted first run, the helper script is missing and `make` can't run `start`. `make clean-cache` deletes the cache, so the next `make start` downloads a fresh, complete copy.
+
 ## 2. Monitor the Kubernetes cluster
 
 We will monitor the Kubernetes cluster running in the environment, for this type the following commands to get a quick overview of whats running inside Kubernetes
